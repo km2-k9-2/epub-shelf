@@ -9,6 +9,47 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const UNCAT = '未分类';
 
+/* ------------------------------------------------------------
+ * 线性图标（统一 1.7 描边，避免 emoji 风格不统一）
+ * ---------------------------------------------------------- */
+const ICON = {
+  library: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M9 4h4.5A1.5 1.5 0 0 1 15 5.5v13A1.5 1.5 0 0 1 13.5 20H9z"/><path d="M15 6.6l3.2-.9 3.1 13.4-3.3.8z"/>',
+  folder: '<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.2h7A1.5 1.5 0 0 1 19 9.7v7.8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17.5z"/>',
+  check: '<circle cx="12" cy="12" r="8.2"/><path d="M8.4 12.3l2.5 2.5 4.7-4.9"/>',
+  star: '<path d="M12 4.6l2.36 4.78 5.28.77-3.82 3.72.9 5.26L12 16.65l-4.72 2.48.9-5.26-3.82-3.72 5.28-.77z"/>',
+  grid: '<rect x="3.6" y="3.6" width="7" height="7" rx="1.8"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.8"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.8"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.8"/>',
+  list: '<path d="M8 6.5h11M8 12h11M8 17.5h11"/><circle cx="4.6" cy="6.5" r="1.1"/><circle cx="4.6" cy="12" r="1.1"/><circle cx="4.6" cy="17.5" r="1.1"/>',
+  plus: '<path d="M12 5.2v13.6M5.2 12h13.6"/>',
+  more: '<circle cx="5.5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="18.5" cy="12" r="1.5"/>',
+  book: '<path d="M12 6.6C10.4 5.4 8.4 5 6.2 5H4v13h2.2c2.2 0 4.2.4 5.8 1.6 1.6-1.2 3.6-1.6 5.8-1.6H20V5h-2.2c-2.2 0-4.2.4-5.8 1.6z"/><path d="M12 6.6v13"/>',
+  pen: '<path d="M16.4 4.9l2.7 2.7L8.6 18.1l-3.4.9.9-3.4z"/>',
+  trash: '<path d="M4.8 7h14.4M9.4 7V5.3A1.3 1.3 0 0 1 10.7 4h2.6a1.3 1.3 0 0 1 1.3 1.3V7"/><path d="M6.6 7l.8 12.1A1.4 1.4 0 0 0 8.8 20.5h6.4a1.4 1.4 0 0 0 1.4-1.4L17.4 7"/><path d="M10.4 11v5.6M13.6 11v5.6"/>',
+  image: '<rect x="3.6" y="4.6" width="16.8" height="14.8" rx="2.2"/><circle cx="9" cy="10" r="1.6"/><path d="M4.4 17.2l4.3-4.1 3.2 3 2.6-2.3 4.6 4.2"/>',
+  lock: '<rect x="4.8" y="10.4" width="14.4" height="9.4" rx="2.2"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4"/>',
+  unlock: '<rect x="4.8" y="10.4" width="14.4" height="9.4" rx="2.2"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7-1.9"/>',
+  download: '<path d="M12 4.4v10.2M8.2 10.9L12 14.7l3.8-3.8"/><path d="M4.8 16.6v1.6A1.8 1.8 0 0 0 6.6 20h10.8a1.8 1.8 0 0 0 1.8-1.8v-1.6"/>',
+  upload: '<path d="M12 15V4.8M8.2 8.6L12 4.8l3.8 3.8"/><path d="M4.8 16.6v1.6A1.8 1.8 0 0 0 6.6 20h10.8a1.8 1.8 0 0 0 1.8-1.8v-1.6"/>',
+  help: '<circle cx="12" cy="12" r="8.2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6v.3"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  expand: '<path d="M9 4.6H4.6V9M15 4.6h4.4V9M9 19.4H4.6V15M15 19.4h4.4V15"/>',
+  shrink: '<path d="M4.6 9H9V4.6M19.4 9H15V4.6M4.6 15H9v4.4M19.4 15H15v4.4"/>',
+  chevron: '<path d="M9 5.6l6.4 6.4L9 18.4"/>',
+  folderPlus: '<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.2h7A1.5 1.5 0 0 1 19 9.7v7.8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 3 17.5z"/><path d="M11 12.6v4M9 14.6h4"/>',
+  zip: '<path d="M5 4.4h9.4L19 9v10.6H5z"/><path d="M14 4.4V9h5"/><path d="M10.4 4.4v2.2M12.6 6.6v2.2M10.4 8.8v2.2M12.6 11v2.2"/>',
+  candy: '<path d="M9.4 9.4l5.2 5.2a3.68 3.68 0 0 1-5.2-5.2z"/><path d="M15.2 8.8l2.2-2.2 1.6 1.6-2.2 2.2M8.8 15.2l-2.2 2.2 1.6 1.6 2.2-2.2"/>',
+  edit: '<path d="M4.6 19.4h4.2L19 9.2a1.9 1.9 0 0 0 0-2.7l-1.5-1.5a1.9 1.9 0 0 0-2.7 0L4.6 15.2z"/>',
+};
+function ic(name, cls) {
+  const body = ICON[name] || '';
+  return '<span class="ic' + (cls ? ' ' + cls : '') + '" aria-hidden="true">' +
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
+    'stroke-linecap="round" stroke-linejoin="round">' + body + '</svg></span>';
+}
+/* 把 index.html 里的占位图标一次性渲染出来 */
+function paintStaticIcons() {
+  document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = ic(el.dataset.ic); });
+}
+
 function esc(s) {
   return String(s == null ? '' : s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -140,7 +181,7 @@ function showGate(mode) {
   if (mode === 'setup') {
     html =
       '<div class="gate-box">' +
-      '<div class="gate-icon">🔒</div>' +
+      '<div class="gate-icon">' + ic('lock') + '</div>' +
       '<h2>设置访问密码</h2>' +
       '<p class="gate-tip">设置后打开书架需要输入密码，别人拿到手机也看不到你的书。<br>' +
       '密码只保存在这台手机的浏览器里。</p>' +
@@ -153,7 +194,7 @@ function showGate(mode) {
   } else {
     html =
       '<div class="gate-box">' +
-      '<div class="gate-icon">📚🔒</div>' +
+      '<div class="gate-icon">' + ic('lock') + '</div>' +
       '<h2>我的书架</h2>' +
       '<p class="gate-tip">请输入访问密码</p>' +
       '<input class="gate-input" id="gatePwd" type="password" inputmode="text" placeholder="密码" autocomplete="current-password">' +
@@ -303,12 +344,19 @@ function idbDel(store, key) {
 /* ============================================================
  * 状态
  * ============================================================ */
+const VIEW_KEY = 'shelf.view.v1';
+const COLLAPSE_KEY = 'shelf.collapsed.v1';
+
 const state = {
   books: [],
   cats: [],
   coverUrls: new Map(),
   tab: 'catalog',
   sort: 'latest',
+  view: (localStorage.getItem(VIEW_KEY) || 'grid'),
+  collapsed: new Set((() => {
+    try { return JSON.parse(localStorage.getItem(COLLAPSE_KEY) || '[]'); } catch (e) { return []; }
+  })()),
   activeId: null,
 };
 
@@ -317,7 +365,7 @@ async function loadAll() {
   // 兼容早期版本缺少的字段
   state.books = raw.map(b => Object.assign({
     intro: '', author: '', status: '', mode_read: 'star', rating: 0, read_text: '', review: '',
-    mode_want: 'level', want_level: 0, want_text: '', category: UNCAT,
+    mode_want: 'level', want_level: 0, want_text: '', category: UNCAT, sweet: 0,
   }, b));
   state.cats = (await idbAll('cats')).map(c => c.name).filter(n => n && n !== UNCAT);
   const covers = await idbAll('covers');
@@ -330,18 +378,22 @@ async function loadAll() {
 const bookById = id => state.books.find(b => b.id === id);
 const starsText = n => (n ? '★'.repeat(n) + '☆'.repeat(5 - n) : '');
 
+function candyLine(n) {
+  return n ? '🍬'.repeat(n) : '';
+}
+
 function statusLine(b) {
   if (b.status === 'read') {
     const v = (b.mode_read === 'text' && b.read_text) ? b.read_text
       : (b.rating ? '★'.repeat(b.rating) : '已读');
-    return '✅ 已读 · ' + v;
+    return '已读 · ' + v + (b.sweet ? ' · 🍬' + b.sweet : '');
   }
   if (b.status === 'want') {
     const v = (b.mode_want === 'text' && b.want_text) ? b.want_text
       : (b.want_level ? '★'.repeat(b.want_level) : '想读');
-    return '⭐ 想读 · ' + v;
+    return '想读 · ' + v + (b.sweet ? ' · 🍬' + b.sweet : '');
   }
-  return '未标记';
+  return b.sweet ? '未标记 · 🍬' + b.sweet : '未标记';
 }
 
 /* ============================================================
@@ -381,17 +433,79 @@ function cardHTML(b) {
 
   return '<article class="book" data-id="' + b.id + '">' +
     '<div class="cover-wrap" data-act="peek">' + coverHTML(b) + badge +
-    (b.intro ? '' : '') + '</div>' +
+    '<button class="card-more" data-act="menu" aria-label="更多">' + ic('more') + '</button>' +
+    '</div>' +
     '<div class="book-info">' +
     '<div class="book-title">' + esc(b.title) + '</div>' +
-    '<div class="book-cat">📁 ' + esc(b.category || UNCAT) + '</div>' +
-    rate +
+    '<div class="book-cat">' + ic('folder', 'tiny') + esc(b.category || UNCAT) + '</div>' +
+    (rate || b.sweet
+      ? '<div class="card-marks">' + rate +
+        (b.sweet ? '<span class="card-sweet">' + candyLine(b.sweet) + '</span>' : '') + '</div>'
+      : '') +
     '</div>' +
     '<div class="book-acts">' +
-    '<button class="act-btn" data-act="intro">📖 简介</button>' +
-    '<button class="act-btn" data-act="mark">✍️ 标记</button>' +
+    '<button class="act-btn" data-act="intro">' + ic('book') + '简介</button>' +
+    '<button class="act-btn" data-act="mark">' + ic('pen') + '标记</button>' +
     '</div>' +
     '</article>';
+}
+
+/* 列表视图的一行 */
+function rowHTML(b) {
+  let badge = '';
+  if (b.status === 'read') badge = '<span class="badge badge-read">已读' + (b.rating ? ' ★' + b.rating : '') + '</span>';
+  else if (b.status === 'want') badge = '<span class="badge badge-want">想读' + (b.want_level ? ' ★' + b.want_level : '') + '</span>';
+
+  let rate = '';
+  if (b.status === 'read') {
+    rate = (b.mode_read === 'text' && b.read_text) ? esc(b.read_text)
+      : (b.rating ? starsText(b.rating) : '');
+  } else if (b.status === 'want') {
+    rate = (b.mode_want === 'text' && b.want_text) ? esc(b.want_text)
+      : (b.want_level ? '<span class="want-star">' + starsText(b.want_level) + '</span>' : '');
+  }
+  const sweet = b.sweet ? '<span class="row-sweet">' + candyLine(b.sweet) + '</span>' : '';
+
+  return '<article class="row" data-id="' + b.id + '">' +
+    '<div class="row-cover" data-act="peek">' + coverHTML(b, 'cover-xs') + badge + '</div>' +
+    '<div class="row-info" data-act="peek">' +
+    '<div class="row-title">' + esc(b.title) + '</div>' +
+    '<div class="row-meta">' + ic('folder', 'tiny') + esc(b.category || UNCAT) +
+    (rate ? '<span class="dot">·</span><span class="row-rate">' + rate + '</span>' : '') + sweet + '</div>' +
+    '</div>' +
+    '<div class="row-acts">' +
+    '<button class="row-btn" data-act="intro" aria-label="简介">' + ic('book') + '</button>' +
+    '<button class="row-btn" data-act="mark" aria-label="标记">' + ic('pen') + '</button>' +
+    '<button class="row-btn" data-act="menu" aria-label="更多">' + ic('more') + '</button>' +
+    '</div>' +
+    '</article>';
+}
+
+function itemsHTML(list) {
+  return state.view === 'list'
+    ? '<div class="list">' + list.map(rowHTML).join('') + '</div>'
+    : '<div class="grid">' + list.map(cardHTML).join('') + '</div>';
+}
+
+/* 视图切换（网格 / 列表） */
+function viewToggleHTML() {
+  return '<div class="view-toggle" role="group" aria-label="切换视图">' +
+    '<button class="vt-btn' + (state.view === 'grid' ? ' on' : '') + '" data-act="setView" data-view="grid" aria-label="网格">' + ic('grid') + '</button>' +
+    '<button class="vt-btn' + (state.view === 'list' ? ' on' : '') + '" data-act="setView" data-view="list" aria-label="列表">' + ic('list') + '</button>' +
+    '</div>';
+}
+
+function setView(v) {
+  state.view = v === 'list' ? 'list' : 'grid';
+  localStorage.setItem(VIEW_KEY, state.view);
+  renderCurrent();
+}
+
+function toggleCat(name) {
+  if (state.collapsed.has(name)) state.collapsed.delete(name);
+  else state.collapsed.add(name);
+  localStorage.setItem(COLLAPSE_KEY, JSON.stringify(Array.from(state.collapsed)));
+  renderCurrent();
 }
 
 function categorySections() {
@@ -427,27 +541,38 @@ function renderCatalog(main) {
   const map = categorySections();
   const names = Object.keys(map).sort((a, b) =>
     (a === UNCAT ? 1 : 0) - (b === UNCAT ? 1 : 0) || (a.localeCompare(b, 'zh')));
-  let html = '<div class="catalog-actions"><span class="muted small">按分类浏览 · 共 ' +
-    state.books.length + ' 本</span>' +
-    '<button class="btn btn-ghost btn-sm" data-act="newCat">＋ 新建分类</button></div>';
+  let html = '<div class="catalog-actions">' +
+    '<span class="muted small">共 ' + state.books.length + ' 本 · ' + names.length + ' 个分类</span>' +
+    '<span class="toolbar-right">' + viewToggleHTML() +
+    '<button class="btn btn-ghost btn-sm" data-act="newCat">' + ic('folderPlus') + '新建分类</button>' +
+    '</span></div>';
+
   for (const c of names) {
     const isUncat = c === UNCAT;
-    html += '<section class="cat-block"><div class="cat-head">' +
-      '<h3>📁 ' + esc(c) + ' <span class="cnt-pill">' + map[c].length + '</span></h3>' +
+    const collapsed = state.collapsed.has(c);
+    html += '<section class="cat-block' + (collapsed ? ' collapsed' : '') + '">' +
+      '<div class="cat-head' + (collapsed ? ' collapsed' : '') + '" data-act="toggleCat" data-name="' + esc(c) + '">' +
+      '<span class="cat-chev">' + ic('chevron') + '</span>' +
+      '<h3>' + ic('folder') + '<span class="cat-name">' + esc(c) + '</span>' +
+      '<span class="cnt-pill">' + map[c].length + '</span></h3>' +
       (isUncat ? '' :
         '<span class="cat-tools">' +
-        '<button class="icon-btn" data-act="renameCat" data-name="' + esc(c) + '">✏️</button>' +
-        '<button class="icon-btn danger" data-act="delCat" data-name="' + esc(c) + '">🗑</button>' +
+        '<button class="icon-btn" data-act="renameCat" data-name="' + esc(c) + '" aria-label="改名">' + ic('pen') + '</button>' +
+        '<button class="icon-btn danger" data-act="delCat" data-name="' + esc(c) + '" aria-label="删除分类">' + ic('trash') + '</button>' +
         '</span>') +
-      '</div><div class="grid">' + map[c].map(cardHTML).join('') + '</div></section>';
+      '</div>' +
+      (collapsed ? '' : itemsHTML(map[c])) +
+      '</section>';
   }
   main.innerHTML = html;
 }
 
 function renderList(main, list, emptyTip) {
-  if (!list.length) { main.innerHTML = '<div class="empty"><p>' + esc(emptyTip) + '</p></div>'; return; }
-  main.innerHTML = '<div class="muted small list-tip">不改变原分类 · 每本标注 📁 所属分类</div>' +
-    '<div class="grid">' + list.map(cardHTML).join('') + '</div>';
+  if (!list.length) { main.innerHTML = '<div class="empty">' + ic('check', 'empty-ic') + '<p>' + esc(emptyTip) + '</p></div>'; return; }
+  main.innerHTML = '<div class="catalog-actions">' +
+    '<span class="muted small">' + list.length + ' 本 · 不改变原分类</span>' +
+    '<span class="toolbar-right">' + viewToggleHTML() + '</span></div>' +
+    itemsHTML(list);
 }
 
 function renderAll(main) {
@@ -463,12 +588,14 @@ function renderAll(main) {
     return a.title.localeCompare(b.title, 'zh');
   });
   main.innerHTML =
-    '<div class="sort-row"><label class="muted small">排序</label>' +
-    '<select class="select" id="sortSel">' +
+    '<div class="catalog-actions">' +
+    '<div class="sort-row"><select class="select select-inline" id="sortSel">' +
     '<option value="latest"' + (state.sort === 'latest' ? ' selected' : '') + '>按最新加入</option>' +
-    '<option value="preference"' + (state.sort === 'preference' ? ' selected' : '') + '>已读喜欢程度 → 想读程度 → 未标注</option>' +
+    '<option value="preference"' + (state.sort === 'preference' ? ' selected' : '') + '>按喜欢程度（已读 → 想读 → 未标注）</option>' +
     '</select></div>' +
-    '<div class="grid">' + sorted.map(cardHTML).join('') + '</div>';
+    '<span class="toolbar-right">' + viewToggleHTML() + '</span>' +
+    '</div>' +
+    itemsHTML(sorted);
   $('#sortSel').addEventListener('change', e => { state.sort = e.target.value; renderCurrent(); });
 }
 
@@ -567,11 +694,12 @@ function openIntro(id, full) {
 
   const html =
     '<div class="sh-head">' +
-    '<div class="sh-title"><h2>' + esc(b.title) + '</h2>' +
-    '<div class="sub">📁 ' + esc(b.category || UNCAT) + ' · ' + esc(statusLine(b)) + '</div></div>' +
+    '<div class="sh-title"><h2>' + esc(b.title) +
+    '<button class="title-edit" data-x="rename" aria-label="改书名">' + ic('pen') + '</button></h2>' +
+    '<div class="sub">' + ic('folder', 'tiny') + esc(b.category || UNCAT) + ' · ' + esc(statusLine(b)) + '</div></div>' +
     '<div class="sh-actions">' +
-    '<button class="icon-btn" data-x="size" title="放大/收起">⤢</button>' +
-    '<button class="icon-btn" data-x="close">✕</button>' +
+    '<button class="icon-btn" data-x="size" title="放大/收起">' + ic('expand') + '</button>' +
+    '<button class="icon-btn" data-x="close" aria-label="关闭">' + ic('close') + '</button>' +
     '</div></div>' +
     '<div class="sh-body">' +
     '<div class="cover-row">' +
@@ -579,7 +707,10 @@ function openIntro(id, full) {
       ? '<img class="cover-mini" id="coverMini" src="' + state.coverUrls.get(b.id) + '" alt="封面">'
       : '<div class="cover-mini cover-empty" id="coverMini">无封面</div>') +
     '<div class="cover-ops">' +
-    '<button class="btn btn-ghost btn-sm" data-x="cover">🖼 换封面</button>' +
+    '<div class="cover-btns">' +
+    '<button class="btn btn-ghost btn-sm" data-x="cover">' + ic('image') + '换封面</button>' +
+    '<button class="btn btn-ghost btn-sm" data-x="coverDel">' + ic('trash') + '清除</button>' +
+    '</div>' +
     '<div class="muted small">封面没认出来时，可从相册选一张</div>' +
     '</div>' +
     '<input type="file" id="coverFile" accept="image/*" hidden>' +
@@ -592,16 +723,16 @@ function openIntro(id, full) {
     '</div>' +
     '</div>' +
     '<div class="sh-foot">' +
-    '<button class="btn btn-ghost btn-sm" data-x="edit" id="btnEdit">✏️ 编辑简介</button>' +
-    '<button class="btn btn-ghost btn-sm" data-x="catBtn">🗂 改分类</button>' +
-    '<button class="btn btn-primary btn-sm" data-x="mark">✍️ 标记</button>' +
+    '<button class="btn btn-ghost btn-sm" data-x="edit" id="btnEdit">' + ic('edit') + '编辑简介</button>' +
+    '<button class="btn btn-ghost btn-sm" data-x="catBtn">' + ic('folder') + '改分类</button>' +
+    '<button class="btn btn-primary btn-sm" data-x="mark">' + ic('pen') + '标记</button>' +
     '</div>';
 
   const sheet = openSheet(html, full ? 'full' : 'mid');
   const sizeBtn = sheet.querySelector('[data-x="size"]');
   const setFull = on => {
     sheet.dataset.size = on ? 'full' : 'mid';
-    sizeBtn.textContent = on ? '⤡' : '⤢';
+    sizeBtn.innerHTML = ic(on ? 'shrink' : 'expand');
     sizeBtn.title = on ? '收起' : '放大';
   };
   setFull(!!full);
@@ -609,6 +740,18 @@ function openIntro(id, full) {
 
   sheet.querySelector('[data-x="close"]').addEventListener('click', closeSheet);
   sheet.querySelector('[data-x="mark"]').addEventListener('click', () => openMark(id));
+  sheet.querySelector('[data-x="rename"]').addEventListener('click', () => renameBook(id));
+  sheet.querySelector('[data-x="coverDel"]').addEventListener('click', async () => {
+    if (!state.coverUrls.get(b.id)) { toast('这本书本来就没有封面'); return; }
+    if (!confirm('清除这本书的封面？之后会显示占位图。')) return;
+    await idbDel('covers', b.id);
+    const u = state.coverUrls.get(b.id);
+    if (u) URL.revokeObjectURL(u);
+    state.coverUrls.delete(b.id);
+    renderCurrent();
+    openIntro(id, sheet.dataset.size === 'full');
+    toast('封面已清除');
+  });
 
   const editBtn = sheet.querySelector('#btnEdit');
   const introText = sheet.querySelector('#introText');
@@ -673,6 +816,15 @@ function openIntro(id, full) {
 /* ============================================================
  * 标记面板（已读 / 想读 分两个页签）
  * ============================================================ */
+function candyBtns(value) {
+  let html = '<input type="hidden" id="candyVal" value="' + value + '">';
+  for (let i = 1; i <= 5; i++) {
+    html += '<button type="button" class="candy-btn' + (i <= value ? ' on' : '') +
+      '" data-v="' + i + '" aria-label="' + i + ' 颗糖">' + (i <= value ? '🍬' : '🍬') + '</button>';
+  }
+  return html;
+}
+
 function starBtns(prefix, value) {
   let html = '<input type="hidden" id="star-' + prefix + '" value="' + value + '">';
   for (let i = 1; i <= 5; i++) {
@@ -714,11 +866,17 @@ function openMark(id, tab) {
         '</div>' +
         '<div class="stars-row" id="readStars">' + starBtns('r', b.rating || 0) + '</div>' +
         '<input class="input" id="readText" placeholder="写喜爱程度，如：非常喜欢" value="' + esc(b.read_text || '') + '"' + (b.mode_read === 'text' ? '' : ' hidden') + '>' +
+        '<div class="sweet-block">' +
+        '<div class="sweet-label">' + ic('candy') + '涩涩指数</div>' +
+        '<div class="candy-row" id="sweetRow">' + candyBtns(b.sweet || 0) + '</div>' +
+        '<div class="muted tiny">和星级并列，可以只标这个</div>' +
+        '</div>' +
         '<textarea class="input" id="review" rows="2" placeholder="评语（可选）">' + esc(b.review || '') + '</textarea>';
       foot.innerHTML =
         '<button class="btn btn-ghost btn-sm" data-x="clear">取消标记</button>' +
         '<button class="btn btn-success" data-x="save">保存「已读」</button>';
       bindStars('#readStars');
+      bindCandy('#sweetRow');
       $$('input[name="rmode"]').forEach(r => r.addEventListener('change', () => {
         const isStar = $('input[name="rmode"]:checked').value === 'star';
         $('#readStars').hidden = !isStar;
@@ -731,11 +889,17 @@ function openMark(id, tab) {
         '<label class="mode"><input type="radio" name="wmode" value="text"' + (b.mode_want === 'text' ? ' checked' : '') + '> 自定义</label>' +
         '</div>' +
         '<div class="stars-row" id="wantStars">' + starBtns('w', b.want_level || 0) + '</div>' +
-        '<input class="input" id="wantText" placeholder="写想读的理由，如：朋友推荐" value="' + esc(b.want_text || '') + '"' + (b.mode_want === 'text' ? '' : ' hidden') + '>';
+        '<input class="input" id="wantText" placeholder="写想读的理由，如：朋友推荐" value="' + esc(b.want_text || '') + '"' + (b.mode_want === 'text' ? '' : ' hidden') + '>' +
+        '<div class="sweet-block">' +
+        '<div class="sweet-label">' + ic('candy') + '涩涩指数</div>' +
+        '<div class="candy-row" id="sweetRow">' + candyBtns(b.sweet || 0) + '</div>' +
+        '<div class="muted tiny">和想读程度并列，可以只标这个</div>' +
+        '</div>';
       foot.innerHTML =
         '<button class="btn btn-ghost btn-sm" data-x="clear">取消标记</button>' +
         '<button class="btn btn-warning" data-x="save">保存「想读」</button>';
       bindStars('#wantStars');
+      bindCandy('#sweetRow');
       $$('input[name="wmode"]').forEach(r => r.addEventListener('change', () => {
         const isStar = $('input[name="wmode"]:checked').value === 'level';
         $('#wantStars').hidden = !isStar;
@@ -751,7 +915,7 @@ function openMark(id, tab) {
     if (x === 'clear') {
       if (!confirm('取消这本书的标记？分类和简介会保留。')) return;
       b.status = ''; b.rating = 0; b.read_text = ''; b.review = '';
-      b.want_level = 0; b.want_text = '';
+      b.want_level = 0; b.want_text = ''; b.sweet = 0;
       await idbPut('books', b);
       toast('已取消标记');
       closeSheet();
@@ -761,6 +925,7 @@ function openMark(id, tab) {
     if (x === 'save') {
       const mode = body.querySelector('#readStars') ? sheet.querySelector('input[name="rmode"]:checked').value
         : sheet.querySelector('input[name="wmode"]:checked').value;
+      b.sweet = candyVal();
       if (body.querySelector('#readStars')) {
         b.status = 'read';
         b.mode_read = mode;
@@ -807,10 +972,106 @@ function bindStars(sel) {
     });
   });
 }
+function bindCandy(sel) {
+  const row = $(sel);
+  if (!row) return;
+  row.querySelectorAll('.candy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = parseInt(btn.dataset.v, 10);
+      const cur = candyVal();
+      const next = cur === v ? 0 : v;
+      $('#candyVal').value = next;
+      row.querySelectorAll('.candy-btn').forEach(x => {
+        x.classList.toggle('on', parseInt(x.dataset.v, 10) <= next);
+      });
+    });
+  });
+}
+function candyVal() {
+  const el = $('#candyVal');
+  const v = el ? parseInt(el.value || '0', 10) : 0;
+  return v >= 1 && v <= 5 ? v : 0;
+}
+
 function starVal(prefix) {
   const el = $('#star-' + prefix);
   const v = el ? parseInt(el.value || '0', 10) : 0;
   return v >= 1 && v <= 5 ? v : 0;
+}
+
+/* ============================================================
+ * 单本书的操作：改书名 / 换封面 / 删除
+ * ============================================================ */
+async function renameBook(id) {
+  const b = bookById(id);
+  if (!b) return;
+  const t = prompt('修改书名：', b.title);
+  if (t === null) return;
+  const v = t.trim();
+  if (!v) { toast('书名不能为空'); return; }
+  if (v === b.title) return;
+  b.title = v;
+  await idbPut('books', b);
+  toast('书名已改为「' + v + '」');
+  render();
+}
+
+async function deleteBook(id) {
+  const b = bookById(id);
+  if (!b) return;
+  const ok = confirm('删除《' + b.title + '》？\n\n这本书的封面、简介、星级、糖果指数、评语都会从这台手机上删掉，无法恢复。\n（原始 epub 文件还在你的「文件」App 里，不受影响）');
+  if (!ok) return;
+  await idbDel('books', id);
+  try { await idbDel('covers', id); } catch (e) { /* 可能本来就没封面 */ }
+  const u = state.coverUrls.get(id);
+  if (u) URL.revokeObjectURL(u);
+  state.coverUrls.delete(id);
+  state.books = state.books.filter(x => x.id !== id);
+  closeSheet();
+  render();
+  toast('已删除《' + b.title + '》');
+}
+
+function openBookMenu(id) {
+  const b = bookById(id);
+  if (!b) return;
+  state.activeId = id;
+  const html =
+    '<div class="sh-head"><div class="sh-title"><h2>' + esc(b.title) + '</h2>' +
+    '<div class="sub">' + ic('folder', 'tiny') + esc(b.category || UNCAT) + ' · ' + esc(statusLine(b)) + '</div></div>' +
+    '<button class="icon-btn" data-x="close" aria-label="关闭">' + ic('close') + '</button></div>' +
+    '<div class="sh-body menu-body">' +
+    '<button class="menu-item" data-x="rename">' + ic('pen') + '<span>改书名</span>' + '<em>' + esc(b.title).slice(0, 12) + '</em></button>' +
+    '<button class="menu-item" data-x="cover">' + ic('image') + '<span>换封面</span></button>' +
+    '<input type="file" id="menuCoverFile" accept="image/*" hidden>' +
+    '<button class="menu-item" data-x="intro">' + ic('book') + '<span>看简介 / 改简介</span></button>' +
+    '<button class="menu-item" data-x="mark">' + ic('star') + '<span>标记已读 / 想读</span></button>' +
+    '<button class="menu-item danger" data-x="del">' + ic('trash') + '<span>删除这本书</span></button>' +
+    '</div>';
+  const sheet = openSheet(html, 'mid');
+  sheet.querySelector('[data-x="close"]').addEventListener('click', closeSheet);
+  sheet.querySelector('[data-x="rename"]').addEventListener('click', () => { closeSheet(); renameBook(id); });
+  sheet.querySelector('[data-x="intro"]').addEventListener('click', () => { closeSheet(); openIntro(id); });
+  sheet.querySelector('[data-x="mark"]').addEventListener('click', () => { closeSheet(); openMark(id); });
+  sheet.querySelector('[data-x="del"]').addEventListener('click', () => deleteBook(id));
+  const fileEl = sheet.querySelector('#menuCoverFile');
+  sheet.querySelector('[data-x="cover"]').addEventListener('click', () => fileEl.click());
+  fileEl.addEventListener('change', async () => {
+    const f = fileEl.files && fileEl.files[0];
+    if (!f) return;
+    try {
+      const blob = await shrinkImage(f, 600);
+      await idbPut('covers', { id: b.id, blob: blob });
+      const oldU = state.coverUrls.get(b.id);
+      if (oldU) URL.revokeObjectURL(oldU);
+      state.coverUrls.set(b.id, URL.createObjectURL(blob));
+      closeSheet();
+      renderCurrent();
+      toast('封面已更新');
+    } catch (e) {
+      toast('换封面失败：' + e.message);
+    }
+  });
 }
 
 /* ============================================================
@@ -1237,7 +1498,14 @@ function openHelp() {
     '<h4>4. 看简介 / 标记</h4>' +
     '<p>每本书下面有「📖 简介」和「✍️ 标记」两个按钮。简介默认只占半屏，想仔细看就点右上角 ⤢ 放大。' +
     '点封面是「快速查看」，不占屏，扫一眼就走。</p>' +
-    '<h4>5. 数据在哪</h4>' +
+    '<h4>5. 改书名 / 换封面 / 删除</h4>' +
+    '<p>每本书封面左上角的「⋯」里有：改书名、换封面、看简介、标记、删除这本书。' +
+    '删除只影响书架记录，原始 epub 文件还在「文件」App 里。</p>' +
+    '<h4>6. 网格 / 列表、折叠分类</h4>' +
+    '<p>顶部两个小图标可以在「网格」和「列表」之间切换；点分类标题（文件夹那一行）可以收起或展开这类书。</p>' +
+    '<h4>7. 🍬 涩涩指数</h4>' +
+    '<p>「标记」面板里，星级下面还有一个 🍬 指数（1–5 颗糖），和星级并列，可以只标这个。卡片和快速查看里都会显示。</p>' +
+    '<h4>8. 数据在哪</h4>' +
     '<p>全部存在这台手机的浏览器里，不上传任何服务器。换手机或清浏览器数据会清空，' +
     '记得在菜单里「导出备份」，新手机上再「恢复备份」。</p>' +
     '</div>' +
@@ -1257,6 +1525,9 @@ document.addEventListener('click', e => {
   const id = card && card.dataset.id;
   switch (act) {
     case 'peek': if (id) openPeek(id); break;
+    case 'menu': if (id) openBookMenu(id); break;
+    case 'setView': setView(el.dataset.view); break;
+    case 'toggleCat': toggleCat(el.dataset.name); break;
     case 'intro': if (id) openIntro(id); break;
     case 'mark': if (id) openMark(id); break;
     case 'openImport': $('#moreSheet').hidden = false; break;
@@ -1298,6 +1569,9 @@ window.ShelfApp = {
   state: state, loadAll: loadAll, openPeek: openPeek, openIntro: openIntro, openMark: openMark,
   addBookFromBuffer: addBookFromBuffer, runImport: runImport, importZipFolder: importZipFolder,
   render: render, renderCurrent: renderCurrent, sha256HexJs: sha256HexJs, boot: boot,
+  openBookMenu: openBookMenu, deleteBook: deleteBook, renameBook: renameBook,
+  setView: setView, toggleCat: toggleCat,
 };
 
+paintStaticIcons();
 start();

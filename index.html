@@ -3,31 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d6efd">
+<meta name="theme-color" content="#f4f5f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="我的书架">
-<title>📚 我的书架</title>
+<title>我的书架</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
 <header class="app-header">
-  <h1>📚 我的书架</h1>
+  <h1><span class="ic brand-ic" data-ic="library"></span>我的书架</h1>
   <div class="header-actions">
-    <button class="btn btn-primary btn-sm" id="btnImport">＋ 导入</button>
-    <button class="btn btn-ghost btn-sm" id="btnMore">⋯</button>
+    <button class="btn btn-primary btn-sm" id="btnImport"><span class="ic" data-ic="plus"></span>导入</button>
+    <button class="btn btn-ghost btn-sm btn-square" id="btnMore" aria-label="菜单"><span class="ic" data-ic="more"></span></button>
   </div>
 </header>
 
 <nav class="tabs" id="tabs">
-  <button class="tab active" data-tab="catalog">🗂 分类</button>
-  <button class="tab" data-tab="read">✅ 已读<span class="cnt" id="cntRead"></span></button>
-  <button class="tab" data-tab="want">⭐ 想读<span class="cnt" id="cntWant"></span></button>
-  <button class="tab" data-tab="all">📚 全部</button>
+  <button class="tab active" data-tab="catalog"><span class="ic" data-ic="folder"></span>分类</button>
+  <button class="tab" data-tab="read"><span class="ic" data-ic="check"></span>已读<span class="cnt" id="cntRead"></span></button>
+  <button class="tab" data-tab="want"><span class="ic" data-ic="star"></span>想读<span class="cnt" id="cntWant"></span></button>
+  <button class="tab" data-tab="all"><span class="ic" data-ic="library"></span>全部</button>
 </nav>
 
 <main id="main"></main>
@@ -40,14 +40,14 @@
 <div class="more-mask" id="moreMask" hidden></div>
 <div class="sheet more-sheet" id="moreSheet" hidden>
   <div class="more-grab"></div>
-  <button data-act="import"><span>📥</span> 导入 epub 文件（可多选）</button>
-  <button data-act="zip"><span>🗜</span> 导入文件夹压缩包（自动分类）</button>
-  <button data-act="addCat"><span>🗂</span> 新建分类</button>
-  <button data-act="password"><span>🔒</span> 访问密码</button>
-  <button data-act="lock"><span>🔐</span> 立即锁定</button>
-  <button data-act="export"><span>💾</span> 导出备份</button>
-  <button data-act="importBackup"><span>📤</span> 恢复备份</button>
-  <button data-act="help"><span>❓</span> 使用说明</button>
+  <button data-act="import"><span class="ic" data-ic="upload"></span>导入 epub 文件（可多选）</button>
+  <button data-act="zip"><span class="ic" data-ic="zip"></span>导入文件夹压缩包（自动分类）</button>
+  <button data-act="addCat"><span class="ic" data-ic="folderPlus"></span>新建分类</button>
+  <button data-act="password"><span class="ic" data-ic="lock"></span>访问密码</button>
+  <button data-act="lock"><span class="ic" data-ic="unlock"></span>立即锁定</button>
+  <button data-act="export"><span class="ic" data-ic="download"></span>导出备份</button>
+  <button data-act="importBackup"><span class="ic" data-ic="upload"></span>恢复备份</button>
+  <button data-act="help"><span class="ic" data-ic="help"></span>使用说明</button>
   <button data-act="close" class="cancel">取消</button>
 </div>
 
@@ -60,7 +60,7 @@
 
 <div id="toast" hidden></div>
 
-<script src="epub.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="epub.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

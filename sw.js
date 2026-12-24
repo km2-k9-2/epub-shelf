@@ -1,11 +1,11 @@
 /* 离线缓存：首次访问后断网也能打开 */
-const CACHE = 'epub-shelf-v4';
+const CACHE = 'epub-shelf-v6';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=5',
-  './app.js?v=5',
-  './epub.js?v=5',
+  './style.css?v=8',
+  './app.js?v=8',
+  './epub.js?v=8',
   './manifest.webmanifest',
   './icon.png',
 ];
